@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ironworks Fitness</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: { ink:"#14122b", red:"#ff2d55", blue:"#2563ff", yellow:"#ffd60a", green:"#00c853", purple:"#8b2fff", orange:"#ff7a00", accent:"var(--accent)", onaccent:"var(--on)" },
+    fontFamily: { display: ['"Arial Black"', "Arial", "sans-serif"] },
+    keyframes: { slide:{to:{transform:"translateX(-50%)"}}, float:{"50%":{transform:"translateY(-18px) rotate(12deg)"}}, pop:{from:{opacity:0,transform:"translateY(8px)"}} },
+    animation: { slide:"slide 18s linear infinite", float:"float 7s ease-in-out infinite", pop:"pop .3s ease" }
+  } }
+};
+</script>
+<style>
+:root{--accent:#ff2d55;--on:#fff}
+:root[data-accent=blue]{--accent:#2563ff}
+:root[data-accent=green]{--accent:#00c853;--on:#14122b}
+:root[data-accent=purple]{--accent:#8b2fff}
+:root[data-accent=orange]{--accent:#ff7a00;--on:#14122b}
+[hidden]{display:none!important}
+:root[data-motion=off] *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:767px){#menu.open{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;padding:10px 20px 16px;border-bottom:4px solid var(--accent)}}
+dialog::backdrop{background:#14122bb3}
+</style>
+<style type="text/tailwindcss">
+@layer components {
+  .wrap{@apply max-w-5xl mx-auto px-5}
+  .h2{@apply inline-block bg-yellow text-ink px-3 py-1 border-[3px] border-ink rounded-xl shadow-[4px_4px_0_#14122b] -rotate-1 mb-6 font-display text-3xl sm:text-4xl tracking-tight}
+  .title{@apply font-display text-5xl sm:text-6xl tracking-tight mb-2 drop-shadow-[4px_4px_0_rgba(20,18,43,.35)]}
+  .btn{@apply inline-block px-6 py-3 rounded-full font-extrabold border-2 border-ink bg-ink text-white cursor-pointer transition hover:-translate-y-0.5 dark:bg-white dark:text-ink dark:border-white}
+  .btn-a{@apply bg-accent text-onaccent border-accent dark:bg-accent dark:text-onaccent dark:border-accent}
+  .btn-y{@apply bg-yellow text-ink border-ink shadow-[4px_4px_0_#14122b] dark:bg-yellow dark:text-ink dark:border-ink}
+  .btn-l{@apply bg-transparent text-inherit dark:bg-transparent dark:text-inherit}
+  .chip{@apply px-4 py-1.5 mr-2 mb-2 rounded-full border-2 border-ink bg-white text-ink font-bold shadow-[3px_3px_0_#14122b] cursor-pointer}
+  .chip.on,.chip[aria-pressed=true]{@apply bg-accent text-onaccent border-accent}
+  .back{@apply inline-block mb-5 px-4 py-1.5 rounded-full bg-yellow text-ink font-extrabold border-2 border-ink no-underline hover:bg-green}
+  .card{@apply bg-white dark:bg-[#1f1b45] border-2 border-ink/20 dark:border-white/20 rounded-2xl}
+  .lbl{@apply block font-bold mt-3 mb-1.5}
+  .inp{@apply w-full p-3 border-2 border-ink rounded-xl bg-white text-ink}
+  .banner{@apply border-b-4 border-ink py-10}
+}
+</style>
+</head>
+<body class="m-0 bg-[#fff4d6] text-ink dark:bg-[#12102b] dark:text-white font-sans text-[17px] leading-relaxed overflow-x-hidden transition-colors [background-image:radial-gradient(rgba(20,18,43,.12)_1.5px,transparent_1.5px)] [background-size:22px_22px]">
+
+<header id="site-header" class="sticky top-0 z-20 bg-white dark:bg-[#1f1b45] border-b-4 border-accent"></header>
+
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<div class="view animate-pop" id="home">
+  <section class="relative overflow-hidden pt-16 pb-12 text-white bg-gradient-to-br from-accent via-purple to-blue">
+    <div aria-hidden="true">
+      <i class="absolute w-36 h-36 rounded-full bg-yellow -top-10 right-[8%] animate-float"></i>
+      <i class="absolute w-20 h-20 rounded-full bg-green top-1/3 -right-5 animate-float [animation-delay:-2s]"></i>
+      <i class="absolute w-16 h-16 rounded-full border-[12px] border-red top-[12%] left-[46%] animate-float [animation-delay:-4s]"></i>
+      <i class="absolute w-28 h-28 rounded-full border-[14px] border-white bottom-[20%] -left-10 animate-float [animation-delay:-1s]"></i>
+    </div>
+    <div class="wrap relative">
+      <h1 class="font-display text-5xl sm:text-7xl leading-[1.15] tracking-tight mb-4">
+        <span class="inline-block bg-yellow text-ink px-3 rounded-2xl -rotate-2 shadow-[6px_6px_0_#14122b]">Strong starts</span><br>
+        <span class="inline-block bg-green text-ink px-3 rounded-2xl rotate-1 ml-3 mt-2 shadow-[6px_6px_0_#14122b]">on Monday.</span></h1>
+      <p class="max-w-xl text-xl">Free weights, coached classes and a floor that is never too crowded. Come in for a free trial and see if it fits.</p>
+      <div class="flex flex-wrap gap-3 my-6">
+        <a class="btn btn-y" href="#contact">Book a free trial</a>
+        <a class="btn btn-l !text-white !border-white" href="#pricing">See membership prices</a></div>
+      <svg class="w-full h-auto block" viewBox="0 0 900 130" role="img" aria-label="A barbell loaded with colourful plates">
+        <rect x="10" y="58" width="880" height="14" rx="7" fill="#c9cbd2"/>
+        <g id="side"><rect x="120" y="47" width="14" height="36" fill="#555"/>
+          <rect x="140" y="8" width="38" height="114" rx="6" fill="#ff2d55"/><rect x="182" y="18" width="32" height="94" rx="6" fill="#2563ff"/>
+          <rect x="218" y="28" width="26" height="74" rx="5" fill="#ffd60a"/><rect x="248" y="38" width="22" height="54" rx="5" fill="#00c853"/>
+          <rect x="274" y="46" width="14" height="38" rx="4" fill="#fff" stroke="#14122b"/></g>
+        <use href="#side" transform="translate(900 0) scale(-1 1)"/></svg>
+    </div>
+  </section>
+
+  <div aria-hidden="true" class="bg-ink text-yellow overflow-hidden whitespace-nowrap border-y-4 border-yellow -rotate-1 -mx-2 my-5">
+    <div id="ticker" class="inline-block animate-slide font-display text-3xl"></div></div>
+
+  <section class="py-6"><div class="wrap grid grid-cols-2 md:grid-cols-4 gap-4 text-center font-bold" id="stats"></div></section>
+
+  <section class="py-12"><div class="wrap"><h2 class="h2">Where to?</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="tiles"></div></div></section>
+
+  <section class="py-12"><div class="wrap"><h2 class="h2">What you get</h2><div class="max-w-2xl space-y-5" id="perks"></div></div></section>
+
+  <section class="py-12"><div class="wrap"><div class="card !border-[3px] !border-ink p-6 max-w-lg shadow-[8px_8px_0_#2563ff] text-ink dark:text-white"><h2 class="h2">Check your BMI</h2>
+    <form id="bmi"><label class="lbl" for="kg">Weight (kg)</label><input class="inp" id="kg" name="kg" type="number" min="20" max="300" step="0.1" required>
+    <label class="lbl" for="cm">Height (cm)</label><input class="inp" id="cm" name="cm" type="number" min="100" max="250" required>
+    <p class="mt-4"><button class="btn" type="submit">Calculate</button></p></form><p id="bmi-out" class="mt-3" aria-live="polite"></p></div></div></section>
+
+  <section class="py-12"><div class="wrap"><h2 class="h2">From our members</h2>
+    <blockquote class="card border-l-[10px] !border-l-purple p-5 mb-5 max-w-xl m-0">I had never touched a barbell. Three months later I am squatting my own bodyweight.<cite class="block not-italic opacity-70 text-sm">Sample member, joined 2025</cite></blockquote>
+    <blockquote class="card border-l-[10px] !border-l-purple p-5 max-w-xl m-0">The early morning crowd is friendly and the equipment is always free.<cite class="block not-italic opacity-70 text-sm">Sample member, joined 2024</cite></blockquote></div></section>
+
+  <section class="py-16 text-white bg-gradient-to-r from-purple to-red"><div class="wrap"><h2 class="h2">Your first session is free.</h2><p class="mb-4">Tell us your goal and we will book a time.</p><a class="btn btn-y" href="#contact">Book now</a></div></section>
+</div>
+
+<!-- ================= CLASSES ================= -->
+<div class="view animate-pop" id="classes" hidden>
+  <section class="banner bg-red text-white"><div class="wrap"><a class="back" href="#home">← Back to home</a>
+    <h1 class="title">Classes</h1><p>Every class is coached. Beginners are always welcome.</p></div></section>
+  <section class="py-10"><div class="wrap"><p id="filters"></p><div id="class-list"></div></div></section>
+  <section class="pb-10"><div class="wrap"><h2 class="h2">Weekly timetable</h2>
+    <div class="overflow-x-auto"><table class="w-full min-w-[640px] bg-white text-ink border-collapse" id="tt"></table></div>
+    <p class="opacity-70 mt-2">Sample timetable. Edit the times in the TIMETABLE list in this file.</p>
+    <p class="mt-4"><a class="back" href="#home">← Back to home</a></p></div></section>
+</div>
+
+<!-- ================= TRAINERS ================= -->
+<div class="view animate-pop" id="trainers" hidden>
+  <section class="banner bg-blue text-white"><div class="wrap"><a class="back" href="#home">← Back to home</a>
+    <h1 class="title">Your coaches</h1><p>Qualified, friendly, and happy to answer questions.</p></div></section>
+  <section class="py-10"><div class="wrap"><div id="trainer-list"></div>
+    <p class="opacity-70 mt-4">Sample coaches. Replace the names and bios in the TRAINERS list in this file.</p>
+    <p class="mt-4"><a class="back" href="#home">← Back to home</a></p></div></section>
+</div>
+
+<!-- ================= PRICING ================= -->
+<div class="view animate-pop" id="pricing" hidden>
+  <section class="banner bg-green text-ink"><div class="wrap"><a class="back" href="#home">← Back to home</a>
+    <h1 class="title">Membership</h1><p>No joining fee. No long contract.</p></div></section>
+  <section class="py-10"><div class="wrap">
+    <p><button class="chip on" data-bill="m">Monthly</button><button class="chip" data-bill="y">Yearly (save 20%)</button></p>
+    <div class="grid md:grid-cols-3 gap-5 mt-2" id="plans"></div>
+    <p class="opacity-70 mt-3">Sample prices. Change them in the PLANS list in this file.</p></div></section>
+  <section class="pb-10"><div class="wrap"><h2 class="h2">Common questions</h2><div id="faq" class="space-y-2"></div>
+    <p class="mt-6"><a class="back" href="#home">← Back to home</a></p></div></section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="view animate-pop" id="contact" hidden>
+  <section class="banner bg-orange text-ink"><div class="wrap"><a class="back" href="#home">← Back to home</a>
+    <h1 class="title">Book a free trial</h1><p>Tell us your goal and we will get in touch.</p></div></section>
+  <section class="py-10"><div class="wrap grid md:grid-cols-2 gap-8">
+    <div><form id="trial"><label class="lbl" for="name">Your name</label><input class="inp" id="name" name="name" required>
+      <label class="lbl" for="email">Email</label><input class="inp" id="email" name="email" type="email" required>
+      <label class="lbl" for="goal">Your main goal</label><select class="inp" id="goal"><option>Build muscle</option><option>Lose weight</option><option>Get fitter</option><option>Learn the basics</option></select>
+      <label class="lbl" for="msg">Anything else?</label><textarea class="inp" id="msg" rows="4"></textarea>
+      <p class="mt-4"><button class="btn btn-a" type="submit">Book my free trial</button></p></form>
+      <p class="mt-3 font-extrabold text-green" id="trial-out" aria-live="polite"></p></div>
+    <div><h2 class="h2">Find us</h2><p id="c-address"></p><p id="c-contact"></p>
+      <div class="card min-h-[200px] grid place-items-center text-center mt-4 !border-[3px] !border-ink"><p class="opacity-70">Paste your Google Maps embed here.</p></div></div>
+  </div>
+  <div class="wrap pb-10"><a class="back" href="#home">← Back to home</a></div>
+</div>
+
+</main>
+<footer id="site-footer" class="mt-10 text-white border-t-[6px] border-yellow bg-gradient-to-b from-ink to-[#2a1b6b] py-9"></footer>
+<dialog id="settings" class="rounded-2xl border-[3px] border-ink bg-white text-ink p-6 w-[min(92vw,380px)]"></dialog>
+
+<script>
+/* ===== YOUR GYM DETAILS: edit everything here ===== */
+const GYM = {
+  name: "Ironworks Fitness", address: "12 Example Street, Your City",
+  phone: "+000 000 000 000", email: "hello@yourgym.com",
+  hours: ["Mon–Fri: 5:00 AM – 10:00 PM", "Sat: 6:00 AM – 8:00 PM", "Sun: 8:00 AM – 4:00 PM"]
+};
+const PAGES = [["home","Home"],["classes","Classes"],["trainers","Trainers"],["pricing","Pricing"],["contact","Contact"]];
+const C = { red:"#ff2d55", blue:"#2563ff", yellow:"#ffd60a", green:"#00c853" };
+const CLASSES = [ // code, name, description, category, minutes, colour
+  ["BB","Barbell Basics","Beginner. Squat, deadlift, bench and press technique.","Strength",45,C.red],
+  ["HD","Heavy Day","Intermediate. Strength work in small groups with a coach.","Strength",60,C.red],
+  ["CC","Conditioning Circuit","All levels. Timed rounds on rowers, sleds and kettlebells.","Cardio",40,C.blue],
+  ["S45","Spin 45","All levels. Indoor cycling to music, from easy to hard.","Cardio",45,C.blue],
+  ["MS","Mobility and Stretch","All levels. Joint mobility and flexibility.","Mind and body",30,C.green],
+  ["YF","Yoga Flow","All levels. A steady class focused on breath and balance.","Mind and body",60,C.yellow]];
+const TRAINERS = [ // initials, name, bio, tag, colour
+  ["DK","Coach Daniel","Head coach. Strength and powerlifting. Ten years coaching beginners to competitors.","Strength",C.red],
+  ["AM","Coach Amara","Conditioning and fat loss. Builds simple plans you can keep up.","Cardio",C.blue],
+  ["PR","Coach Priya","Yoga and mobility. Helps with stiff backs, hips and shoulders.","Mind and body",C.green],
+  ["MJ","Coach Marcus","Spin and endurance. Runs the early morning classes.","Cardio",C.yellow]];
+const PLANS = [ // name, monthly price, yearly (per month), colour, features, highlighted?
+  ["Starter",25,20,C.green,["Gym floor access, 6 AM – 6 PM","1 coached session","Locker room"]],
+  ["Standard",40,32,C.blue,["Open access, all hours","All group classes","Monthly progress check"],true],
+  ["All-in",60,48,C.red,["Everything in Standard","2 personal training sessions a month","Bring a friend on weekends"]]];
+const FAQ = [
+  ["Can I try before I join?","Yes. Your first session is free. Book it on the contact page."],
+  ["Can I pause my membership?","Yes. Ask at the front desk and we will pause it for up to three months."],
+  ["Do I need to bring my own equipment?","No. Bring a towel and water. We provide everything else."],
+  ["Is there a student or family discount?","Ask at the front desk. We can set one up if you tell us what suits you."]];
+const TIMETABLE = [
+  ["Time","Mon","Tue","Wed","Thu","Fri","Sat"],
+  ["6:00 AM","Barbell Basics","Spin 45","Barbell Basics","Spin 45","Heavy Day","Conditioning"],
+  ["12:30 PM","Mobility","Conditioning","Mobility","Conditioning","Mobility","Yoga Flow"],
+  ["6:00 PM","Heavy Day","Yoga Flow","Conditioning","Barbell Basics","Spin 45","Closed"]];
+const STATS = [["8","squat racks","text-red"],["6","coached classes","text-blue"],["4","friendly coaches","text-green"],["60kg","dumbbells","text-purple"]];
+const TILES = [["classes","Classes","Strength, cardio, mind and body",C.red,"#fff"],["trainers","Trainers","Meet your coaches",C.blue,"#fff"],
+  ["pricing","Pricing","Plans with no long contract",C.yellow,"#14122b"],["contact","Contact","Book your free trial",C.green,"#14122b"]];
+const PERKS = [[C.red,"Racks, plates and platforms","Eight squat racks, two lifting platforms and dumbbells up to 60 kg."],
+  [C.blue,"Coaches who watch your form","Every new member gets a free session to set up a plan that suits them."],
+  [C.yellow,"Plans you can change","No long contracts. Pause or cancel from the front desk."],
+  [C.green,"Classes included","Strength, cardio and mobility classes run all week at no extra cost on most plans."]];
+
+/* ===== helpers ===== */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fg = c => c === C.yellow ? "#14122b" : "#fff";
+const dot = (t, c) => `<span class="grid place-items-center shrink-0 w-[60px] h-[60px] rounded-full font-display text-lg" style="background:${c};color:${fg(c)}">${t}</span>`;
+const tag = t => `<span class="inline-block justify-self-start px-3 py-0.5 rounded-full bg-ink text-white dark:bg-white dark:text-ink text-sm font-bold col-start-2 sm:col-start-auto">${t}</span>`;
+const row = (a, b, c, t, attr = "") => `<div class="card p-4 mt-3 grid grid-cols-[60px_1fr] sm:grid-cols-[60px_1fr_auto] gap-4 items-center" ${attr}>${a}<div><h3 class="font-display text-xl">${b}</h3><p class="opacity-75">${c}</p></div>${t}</div>`;
+
+/* ===== header, footer, contact details ===== */
+const chipDark = "!m-0 dark:!bg-transparent dark:!text-white dark:!border-white dark:!shadow-none";
+$("#site-header").innerHTML = `<div class="wrap flex items-center gap-2.5 min-h-[66px] relative">
+  <a class="flex items-center gap-2.5 mr-auto font-display text-lg tracking-tight no-underline" href="#home">
+    <span class="w-7 h-7 rounded-full" style="background:radial-gradient(circle,#fff 0 18%,transparent 19%),conic-gradient(${C.red} 0 25%,${C.blue} 0 50%,${C.yellow} 0 75%,${C.green} 0)"></span>${GYM.name}</a>
+  <ul id="menu" class="hidden md:flex gap-1 list-none m-0 p-0 bg-white dark:bg-[#1f1b45]">${PAGES.map(([id,t]) => `<li><a data-nav="${id}" href="#${id}" class="block px-3 py-2 rounded-full font-bold no-underline hover:bg-ink/10">${t}</a></li>`).join("")}</ul>
+  <button id="open-settings" class="chip ${chipDark}" aria-label="Settings">⚙ Settings</button>
+  <button class="burger md:hidden chip ${chipDark}" aria-expanded="false" aria-controls="menu">Menu</button></div>`;
+$("#site-footer").innerHTML = `<div class="wrap grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-white/80">
+  <div><b class="text-white">${GYM.name}</b><p>${GYM.address}</p><p>${GYM.phone}</p><p>${GYM.email}</p></div>
+  <div><b class="text-white">Opening hours</b>${GYM.hours.map(h => `<p>${h}</p>`).join("")}</div>
+  <div><b class="text-white">Pages</b><nav class="flex flex-col">${PAGES.map(([id,t]) => `<a class="text-white font-semibold" href="#${id}">${t}</a>`).join("")}</nav></div>
+  <div><p>© ${new Date().getFullYear()} ${GYM.name}</p><p><a class="text-white" href="#home">↑ Back to home</a></p></div></div>`;
+$("#c-address").textContent = GYM.address;
+$("#c-contact").innerHTML = `Phone: ${GYM.phone}<br>Email: ${GYM.email}`;
+const burger = $(".burger"), menu = $("#menu");
+burger.onclick = () => burger.setAttribute("aria-expanded", menu.classList.toggle("open"));
+
+/* ===== build the page content from the lists above ===== */
+$("#ticker").innerHTML = "<span class='px-6 py-2 inline-block'>LIFT</span><span class='px-6 py-2 inline-block text-red'>SWEAT</span><span class='px-6 py-2 inline-block text-green'>REPEAT</span>".repeat(8);
+$("#stats").innerHTML = STATS.map(([n,l,c]) => `<div class="card !border-[3px] !border-ink p-4"><b class="block font-display text-4xl ${c}">${n}</b>${l}</div>`).join("");
+$("#tiles").innerHTML = TILES.map(([id,t,s,c,f]) => `<a href="#${id}" class="relative overflow-hidden flex flex-col justify-end gap-1 min-h-[180px] p-5 rounded-3xl border-[3px] border-ink no-underline shadow-[6px_6px_0_#14122b] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_#14122b]" style="background:${c};color:${f}">
+  <span class="absolute -top-8 -right-8 w-32 h-32 rounded-full border-[22px] border-white/40"></span><b class="font-display text-2xl">${t}</b><span class="max-w-[80%]">${s}</span><span class="absolute right-4 bottom-3 font-display text-2xl">→</span></a>`).join("");
+$("#perks").innerHTML = PERKS.map(([c,t,d]) => `<div class="card py-4 px-5 rounded-l-none border-l-[12px]" style="border-left-color:${c}"><h3 class="font-display text-xl mb-1">${t}</h3><p>${d}</p></div>`).join("");
+$("#filters").innerHTML = ["All","Strength","Cardio","Mind and body"].map((f,i) => `<button class="chip ${i ? "" : "on"}" data-filter="${f}">${f}</button>`).join("");
+$("#class-list").innerHTML = CLASSES.map(([k,n,d,cat,m,c]) => row(dot(k,c), n, d, tag(m + " min"), `data-cat="${cat}"`)).join("");
+$("#trainer-list").innerHTML = TRAINERS.map(([k,n,d,cat,c]) => row(dot(k,c), n, d, tag(cat))).join("");
+$("#tt").innerHTML = TIMETABLE.map((r,i) => `<tr>${r.map(x => i ? `<td class="p-3 border border-ink/20">${x}</td>` : `<th class="p-3 text-left bg-blue text-white">${x}</th>`).join("")}</tr>`).join("");
+$("#plans").innerHTML = PLANS.map(([n,m,y,c,f,pick]) => `<div class="rounded-3xl border-[3px] p-7 ${pick ? "bg-blue text-white border-blue scale-[1.03] shadow-[8px_8px_0_#ffd60a]" : "card !border-ink"}" style="${pick ? "" : `box-shadow:6px 6px 0 ${c}`}">
+  <span class="grid place-items-center w-16 h-16 rounded-full font-display text-xl text-white mb-3 shadow-[inset_0_0_0_8px_rgba(255,255,255,.25)]" style="background:${c}">${n[0]}</span>
+  <h3 class="font-display text-xl mb-1">${n}</h3><div class="price font-display text-5xl tracking-tight" data-m="${m}" data-y="${y}">$${m}</div><div class="note opacity-75">per month</div>
+  <ul class="list-disc pl-5 my-4 space-y-1">${f.map(x => `<li>${x}</li>`).join("")}</ul>
+  <a class="btn ${pick ? "btn-a" : "btn-l"}" href="#contact">Join ${n}</a></div>`).join("");
+$("#faq").innerHTML = FAQ.map(([q,a]) => `<details class="card open:!border-accent"><summary class="p-4 font-bold cursor-pointer">${q}</summary><p class="px-4 pb-4">${a}</p></details>`).join("");
+
+/* ===== page switching (#home, #classes, #trainers, #pricing, #contact) ===== */
+function route() {
+  const id = PAGES.some(p => p[0] === location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  $$(".view").forEach(v => v.hidden = v.id !== id);
+  $$("[data-nav]").forEach(a => { const on = a.dataset.nav === id; a.classList.toggle("bg-accent", on); a.classList.toggle("text-onaccent", on); });
+  menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false");
+  document.title = (id === "home" ? "" : PAGES.find(p => p[0] === id)[1] + " | ") + GYM.name;
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", route); route();
+
+/* ===== settings: theme, accent colour, text size, animations ===== */
+const root = document.documentElement;
+const DEFAULTS = { theme:"light", accent:"red", size:100, motion:"on" };
+let prefs = { ...DEFAULTS };
+try { Object.assign(prefs, JSON.parse(localStorage.getItem("ironworks-prefs"))); } catch (e) {}
+function apply() {
+  root.classList.toggle("dark", prefs.theme === "dark");
+  root.dataset.accent = prefs.accent; root.dataset.motion = prefs.motion; root.style.fontSize = prefs.size + "%";
+  try { localStorage.setItem("ironworks-prefs", JSON.stringify(prefs)); } catch (e) {}
+  $$("[data-set]").forEach(b => b.setAttribute("aria-pressed", String(String(prefs[b.dataset.set]) === b.dataset.val)));
+}
+const opt = (k, v, l) => `<button class="chip" data-set="${k}" data-val="${v}">${l}</button>`;
+const group = (t, inner) => `<fieldset class="mb-4 border-0 p-0"><legend class="font-extrabold mb-2 p-0">${t}</legend><div class="flex flex-wrap">${inner}</div></fieldset>`;
+const dlg = $("#settings");
+dlg.innerHTML = `<h2 class="h2 !text-2xl">Settings</h2>`
+  + group("Theme", opt("theme","light","Light") + opt("theme","dark","Dark"))
+  + group("Accent colour", [["red","#ff2d55"],["blue","#2563ff"],["green","#00c853"],["purple","#8b2fff"],["orange","#ff7a00"]].map(([n,c]) =>
+      `<button class="w-9 h-9 mr-2.5 rounded-full border-[3px] border-transparent aria-pressed:border-ink aria-pressed:ring-2 aria-pressed:ring-white" style="background:${c}" data-set="accent" data-val="${n}" aria-label="${n}"></button>`).join(""))
+  + group("Text size", opt("size","90","Small") + opt("size","100","Normal") + opt("size","115","Large"))
+  + group("Animations", opt("motion","on","On") + opt("motion","off","Off"))
+  + `<div class="flex gap-2"><button class="btn btn-l !text-ink !border-ink" id="reset">Reset</button><button class="btn btn-a" id="close-settings">Done</button></div>`;
+$("#open-settings").onclick = () => dlg.showModal();
+$("#close-settings").onclick = () => dlg.close();
+dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+$("#reset").onclick = () => { prefs = { ...DEFAULTS }; apply(); };
+$$("[data-set]").forEach(b => b.onclick = () => { prefs[b.dataset.set] = b.dataset.set === "size" ? +b.dataset.val : b.dataset.val; apply(); });
+apply();
+
+/* ===== class filter ===== */
+$$("[data-filter]").forEach(btn => btn.onclick = () => {
+  $$("[data-filter]").forEach(b => b.classList.toggle("on", b === btn));
+  $$("[data-cat]").forEach(i => i.hidden = btn.dataset.filter !== "All" && i.dataset.cat !== btn.dataset.filter);
+});
+
+/* ===== monthly / yearly price switch ===== */
+$$("[data-bill]").forEach(btn => btn.onclick = () => {
+  const y = btn.dataset.bill === "y";
+  $$("[data-bill]").forEach(b => b.classList.toggle("on", b === btn));
+  $$(".price").forEach(p => p.textContent = "$" + (y ? p.dataset.y : p.dataset.m));
+  $$(".note").forEach(n => n.textContent = y ? "per month, billed yearly" : "per month");
+});
+
+/* ===== BMI calculator ===== */
+const bmi = $("#bmi");
+bmi.onsubmit = e => {
+  e.preventDefault();
+  const kg = +bmi.kg.value, m = +bmi.cm.value / 100;
+  if (!kg || !m) return;
+  const v = kg / (m * m);
+  const cat = v < 18.5 ? "underweight range" : v < 25 ? "healthy range" : v < 30 ? "overweight range" : "obese range";
+  $("#bmi-out").textContent = `Your BMI is ${v.toFixed(1)}, which is in the ${cat}. BMI is only a rough guide. A coach can give you a fuller picture.`;
+};
+
+/* ===== free-trial form =====
+   Shows a thank-you message only. To receive the messages by email,
+   connect the form to a free service such as Formspree or Netlify Forms. */
+const trial = $("#trial");
+trial.onsubmit = e => {
+  e.preventDefault();
+  $("#trial-out").textContent = `Thanks ${trial.name.value}. We will contact you soon to book your free trial.`;
+  trial.reset();
+};
+</script>
+</body>
+</html>

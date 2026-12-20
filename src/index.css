@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-ink: #14122b;
+  --color-red: #ff2d55;
+  --color-blue: #2563ff;
+  --color-yellow: #ffd60a;
+  --color-green: #00c853;
+  --color-purple: #8b2fff;
+  --color-orange: #ff7a00;
+  --color-accent: var(--accent);
+  --color-onaccent: var(--on);
+
+  --font-display: "Arial Black", Arial, sans-serif;
+
+  --animate-slide: slide 18s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pop: pop 0.3s ease;
+
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-18px) rotate(12deg);
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+:root {
+  --accent: #ff2d55;
+  --on: #fff;
+}
+:root[data-accent="blue"] {
+  --accent: #2563ff;
+}
+:root[data-accent="green"] {
+  --accent: #00c853;
+  --on: #14122b;
+}
+:root[data-accent="purple"] {
+  --accent: #8b2fff;
+}
+:root[data-accent="orange"] {
+  --accent: #ff7a00;
+  --on: #14122b;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:root[data-motion="off"] * {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+
+dialog::backdrop {
+  background: #14122bb3;
+}
+
+.brand-mark {
+  background: radial-gradient(circle, #fff 0 18%, transparent 19%),
+    conic-gradient(#ff2d55 0 25%, #2563ff 0 50%, #ffd60a 0 75%, #00c853 0);
+}
+
+.dot-pattern {
+  background-image: radial-gradient(rgba(20, 18, 43, 0.12) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.dark .dot-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+}
+
+@layer components {
+  .wrap {
+    @apply max-w-5xl mx-auto px-5;
+  }
+  .h2 {
+    @apply inline-block bg-yellow text-ink px-3 py-1 border-[3px] border-ink rounded-xl shadow-[4px_4px_0_#14122b] -rotate-1 mb-6 font-display text-3xl sm:text-4xl tracking-tight;
+  }
+  .title {
+    @apply font-display text-5xl sm:text-6xl tracking-tight mb-2 drop-shadow-[4px_4px_0_rgba(20,18,43,0.35)];
+  }
+  .btn {
+    @apply inline-block px-6 py-3 rounded-full font-extrabold border-2 border-ink bg-ink text-white cursor-pointer transition hover:-translate-y-0.5 dark:bg-white dark:text-ink dark:border-white;
+  }
+  .btn-a {
+    @apply bg-accent text-onaccent border-accent dark:bg-accent dark:text-onaccent dark:border-accent;
+  }
+  .btn-y {
+    @apply bg-yellow text-ink border-ink shadow-[4px_4px_0_#14122b] dark:bg-yellow dark:text-ink dark:border-ink;
+  }
+  .btn-l {
+    @apply bg-transparent text-inherit dark:bg-transparent dark:text-inherit;
+  }
+  .chip {
+    @apply px-4 py-1.5 mr-2 mb-2 rounded-full border-2 border-ink bg-white text-ink font-bold shadow-[3px_3px_0_#14122b] cursor-pointer;
+  }
+  .chip.on,
+  .chip[aria-pressed="true"] {
+    @apply bg-accent text-onaccent border-accent;
+  }
+  .back {
+    @apply inline-block mb-5 px-4 py-1.5 rounded-full bg-yellow text-ink font-extrabold border-2 border-ink no-underline hover:bg-green;
+  }
+  .card {
+    @apply bg-white dark:bg-[#1f1b45] border-2 border-ink/20 dark:border-white/20 rounded-2xl;
+  }
+  .lbl {
+    @apply block font-bold mt-3 mb-1.5;
+  }
+  .inp {
+    @apply w-full p-3 border-2 border-ink rounded-xl bg-white text-ink;
+  }
+  .banner {
+    @apply border-b-4 border-ink py-10;
+  }
+}

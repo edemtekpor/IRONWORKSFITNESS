@@ -1,0 +1,6 @@
+{
+  "name": "Ironworks Fitness",
+  "description": "Free weights, coached classes, trainers, membership pricing, BMI calculator, and free trial booking for Ironworks Fitness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
